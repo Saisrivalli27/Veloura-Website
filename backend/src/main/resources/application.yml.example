@@ -1,0 +1,34 @@
+spring:
+  application:
+    name: veloura-backend
+  datasource:
+    url: jdbc:postgresql://localhost:5432/veloura
+    username: postgres
+    password: password
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate # Use validate in production, or let Supabase manage schema
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: "YOUR_GOOGLE_CLIENT_ID"
+            client-secret: "YOUR_GOOGLE_CLIENT_SECRET"
+            scope: profile, email
+
+server:
+  port: 8080
+
+app:
+  jwt:
+    secret: "change-this-to-a-very-long-and-secure-secret-key-for-production-environment"
+    expiration: 86400000 # 24 hours in ms
+  cors:
+    allowed-origins: "http://localhost:5173"
