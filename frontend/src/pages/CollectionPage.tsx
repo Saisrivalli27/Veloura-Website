@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import axios from 'axios';
 import ProductCard from '../components/products/ProductCard';
@@ -17,14 +17,14 @@ export default function CollectionPage() {
   
   // Mock products for the layout
   const products = [
-    { id: '1', name: 'Signature Dress', slug: 'signature-dress', price: 4500, rating: 4.8, reviews: 24, image: 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?q=80&w=800&auto=format&fit=crop' },
-    { id: '2', name: 'Elegant Blouse', slug: 'elegant-blouse', price: 2200, rating: 4.9, reviews: 18, image: 'https://images.unsplash.com/photo-1550614000-4b95d466f914?q=80&w=800&auto=format&fit=crop' },
-    { id: '3', name: 'Classic Trousers', slug: 'classic-trousers', price: 3200, rating: 4.7, reviews: 56, image: 'https://images.unsplash.com/photo-1509631179647-0177331693ae?q=80&w=800&auto=format&fit=crop' },
+    { id: '10000000-0000-4000-8000-000000000001', name: 'Signature Dress', slug: 'signature-dress', price: 4500, rating: 4.8, reviews: 24, image: 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?q=80&w=800&auto=format&fit=crop' },
+    { id: '10000000-0000-4000-8000-000000000002', name: 'Elegant Blouse', slug: 'elegant-blouse', price: 2200, rating: 4.9, reviews: 18, image: 'https://images.unsplash.com/photo-1550614000-4b95d466f914?q=80&w=800&auto=format&fit=crop' },
+    { id: '10000000-0000-4000-8000-000000000003', name: 'Classic Trousers', slug: 'classic-trousers', price: 3200, rating: 4.7, reviews: 56, image: 'https://images.unsplash.com/photo-1509631179647-0177331693ae?q=80&w=800&auto=format&fit=crop' },
   ];
 
   useEffect(() => {
     // Attempt to fetch collection details
-    axios.get(`http://localhost:8080/api/collections/${slug}`)
+    axios.get(`/api/collections/${slug}`)
       .then(res => setCollection(res.data))
       .catch(err => {
         console.error("Failed to fetch collection details, using fallback", err);
@@ -73,7 +73,7 @@ export default function CollectionPage() {
         </div>
 
         {/* Product Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-12">
+        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4 md:gap-6">
           {products.map(product => (
             <ProductCard key={product.id} product={product} />
           ))}

@@ -26,6 +26,13 @@ public class User {
     @Column(name = "provider_id")
     private String providerId;
 
+    @Enumerated(EnumType.STRING)
+    @Column(name = "role", columnDefinition = "varchar(50) default 'USER'")
+    private Role role = Role.USER;
+
+    @Column(name = "requires_password_change", columnDefinition = "boolean default false")
+    private Boolean requiresPasswordChange = false;
+
     @Column(name = "first_name", length = 100)
     private String firstName;
 
@@ -62,6 +69,12 @@ public class User {
 
     public String getProviderId() { return providerId; }
     public void setProviderId(String providerId) { this.providerId = providerId; }
+
+    public Role getRole() { return role; }
+    public void setRole(Role role) { this.role = role; }
+
+    public Boolean getRequiresPasswordChange() { return requiresPasswordChange; }
+    public void setRequiresPasswordChange(Boolean requiresPasswordChange) { this.requiresPasswordChange = requiresPasswordChange; }
 
     public String getFirstName() { return firstName; }
     public void setFirstName(String firstName) { this.firstName = firstName; }
